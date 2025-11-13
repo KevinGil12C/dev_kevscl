@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Primary Colors */
+  --color-primary: #2D3748; /* gray-700 */
+  --color-secondary: #4A5568; /* gray-600 */
+  --color-accent: #3182CE; /* blue-600 */
+  
+  /* Background Colors */
+  --color-background: #FFFFFF; /* white */
+  --color-surface: #F7FAFC; /* gray-50 */
+  
+  /* Text Colors */
+  --color-text-primary: #1A202C; /* gray-900 */
+  --color-text-secondary: #718096; /* gray-500 */
+  
+  /* Status Colors */
+  --color-success: #38A169; /* green-500 */
+  --color-warning: #D69E2E; /* yellow-500 */
+  --color-error: #E53E3E; /* red-500 */
+  
+  /* Border Colors */
+  --color-border: #E2E8F0; /* gray-200 */
+  
+  /* Shadow Variables */
+  --shadow-subtle: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-prominent: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  
+  /* Animation Durations */
+  --duration-fast: 200ms;
+  --duration-normal: 300ms;
+  --duration-slow: 400ms;
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  body {
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+    line-height: 1.6;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  
+  code, pre {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-accent text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300 ease-out hover:shadow-lg hover:scale-105 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-opacity-50;
+  }
+  
+  .btn-secondary {
+    @apply bg-surface text-primary border border-border px-6 py-3 rounded-lg font-semibold transition-all duration-300 ease-out hover:bg-primary hover:text-white focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-50;
+  }
+  
+  .card {
+    @apply bg-white rounded-lg shadow-subtle p-6 transition-shadow duration-300 ease-out hover:shadow-prominent;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-200 ease-out;
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .animation-fast {
+    transition-duration: var(--duration-fast);
+  }
+  
+  .animation-normal {
+    transition-duration: var(--duration-normal);
+  }
+  
+  .animation-slow {
+    transition-duration: var(--duration-slow);
+  }
+  
+  .shadow-subtle {
+    box-shadow: var(--shadow-subtle);
+  }
+  
+  .shadow-prominent {
+    box-shadow: var(--shadow-prominent);
+  }
+}
